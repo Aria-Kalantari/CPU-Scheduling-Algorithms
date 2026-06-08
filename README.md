@@ -1,71 +1,86 @@
-# CPU Scheduling Algorithms
+# CPU Scheduling Algorithms in C
 
-This project implements three fundamental CPU scheduling algorithms in C as part of an Operating Systems course project.
+**A from-scratch C implementation of three classic CPU scheduling algorithms — FCFS, SJF (non-preemptive), and Round Robin — with a self-checking test harness (calculated vs. expected metrics) and a Dockerized build/run.**
 
-## Algorithms Implemented
+![C](https://img.shields.io/badge/C-operating%20systems-A8B9CC?logo=c&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-build%20%26%20run-2496ED?logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-assertions%20passing-success)
 
-1. **FCFS (First Come First Served)**  
-2. **SJF (Shortest Job First – Non-Preemptive)**  
-3. **Round Robin (RR)**  
+---
 
-Each algorithm computes:
-- **Average Turnaround Time** (completion − arrival)  
-- **Average Waiting Time** (turnaround − burst)  
-- **Average Response Time** (start − arrival)  
+## Overview
 
-## File Structure
+An operating-systems project that implements and validates the three foundational CPU scheduling policies in C. Each scheduler computes the standard performance metrics, and a dedicated test driver checks the calculated values against hand-derived expected values across multiple test cases — so correctness is demonstrated, not just asserted.
 
-```text
-.
-├── scheduler.h         # Declarations for structs and scheduling functions
-├── scheduler.c         # Implementation of FCFS, SJF and RR algorithms
-├── scheduler_test.c    # Test cases and assertions for validating correctness
-├── Dockerfile          # (Optional) Dockerized build & run
-└── README.md           # Project documentation (this file)
-```
+**Algorithms**
 
-This compiles the source files and produces an executable named `scheduler_test`.
+1. **FCFS** — First Come First Served
+2. **SJF** — Shortest Job First (non-preemptive)
+3. **Round Robin** — time-sliced with a configurable quantum
 
-## How to Build & Run Using Docker
+**Metrics computed for each**
+
+- Average **Turnaround Time** (completion − arrival)
+- Average **Waiting Time** (turnaround − burst)
+- Average **Response Time** (start − arrival)
+
+---
+
+## Why it's worth a look
+
+- **Correctness is tested, not claimed.** `scheduler_test.c` runs 8 test cases and asserts calculated metrics equal expected metrics for all three algorithms; a clean run prints `ALL TESTS PASSED.`
+- **Clean separation** of interface (`scheduler.h`), implementation (`scheduler.c`), and tests (`scheduler_test.c`).
+- **Reproducible anywhere** via Docker — no local toolchain required.
+
+---
+
+## Build & run
+
+**With Docker (no local compiler needed):**
 
 ```bash
 docker build -t cpu-scheduler .
 docker run --rm cpu-scheduler
 ```
 
-This will execute the scheduler tests and print the calculated vs. expected metrics for:
-- FCFS
-- SJF
-- Round Robin (with specified quantum)
+**Locally with gcc:**
 
-If all assertions pass, you will see:
-
+```bash
+gcc scheduler.c scheduler_test.c -o scheduler_test
+./scheduler_test
 ```
->>> Test Case X PASSED.
+
+Either way you'll see calculated-vs-expected metrics per test case:
+
+```text
+==== Test Case 1 ====
+FCFS: Calculated: Turnaround: 15.00, Waiting: 7.33, Response: 7.33
+      Expected:   Turnaround: 15.00, Waiting: 7.33, Response: 7.33
+RR (Quantum = 4): Calculated: Turnaround: 19.33, Waiting: 11.67, Response: 3.00
+      Expected:   Turnaround: 19.33, Waiting: 11.67, Response: 3.00
+>>> Test Case 1 PASSED.
 ...
 ALL TESTS PASSED.
 ```
 
-## Example Output (Truncated)
+---
 
+## Repository structure
+
+```text
+CPU-Scheduling-Algorithms/
+├── scheduler.h        # structs + scheduling function declarations
+├── scheduler.c        # FCFS, SJF, Round Robin implementations
+├── scheduler_test.c   # 8 test cases asserting calculated vs. expected metrics
+└── Dockerfile         # containerized build & run
 ```
-==== Test Case 1 ====
-FCFS: Calculated: Turnaround: 15.00, Waiting: 7.33, Response: 7.33
-      Expected:   Turnaround: 15.00, Waiting: 7.33, Response: 7.33
-SJF:  Calculated: Turnaround: 15.00, Waiting: 7.33, Response: 7.33
-      Expected:   Turnaround: 15.00, Waiting: 7.33, Response: 7.33
-RR (Quantum = 4): Calculated: Turnaround: 19.33, Waiting: 11.67, Response: 3.00
-                 Expected:   Turnaround: 19.33, Waiting: 11.67, Response: 3.00
->>> Test Case 1 PASSED.
 
-… (tests 2 through 7) …
+---
 
-==== Test Case 8 ====
-FCFS: Calculated: Turnaround: 17.00, Waiting: 11.17, Response: 11.17
-SJF:  Calculated: Turnaround: 15.17, Waiting: 9.33,  Response: 9.33
-RR (Quantum = 4): Calculated: Turnaround: 20.67, Waiting: 14.83, Response: 6.33
-                 Expected:   Turnaround: 20.67, Waiting: 14.83, Response: 6.33
->>> Test Case 8 PASSED.
+## Skills demonstrated
 
-ALL TESTS PASSED.
-```
+Systems programming in C · operating-systems scheduling theory (FCFS / SJF / Round Robin) · turnaround / waiting / response-time analysis · test-driven validation with assertions · Docker containerization · clean header/implementation/test separation.
+
+---
+
+*Author: Arya Kalantari · [github.com/Aria-Kalantari](https://github.com/Aria-Kalantari)*
